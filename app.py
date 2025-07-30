@@ -15,6 +15,7 @@ db = SQLAlchemy(app)
 class MariaDBItem(db.Model):
     """對應 MariaDB 中的資料表"""
     __tablename__ = 'items_maria'
+    __bind_key__ = 'mariadb'  # 指定這個模型要綁定的資料庫
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(80), unique=True, nullable=False)
 
@@ -95,11 +96,10 @@ def add_mssql_item():
 
 if __name__ == '__main__':
     with app.app_context():
-        print("正在初始化資料庫...")
-        # 根據模型定義建立所有資料表 (如果不存在)
-        db.create_all()
-        print("資料庫初始化完成。")
+        print("僅初始化 MS SQL Server 資料表...")
+        mssql_engine = db.get_engine(bind='mssql')  # v3.0+ 用法
+        db.metadata.create_all(bind=mssql_engine)
+
+        print("MS SQL Server 資料表初始化完成。")
     
-    # 啟動 Flask 應用
-    # 注意：FLASK_DEBUG=True 會讓伺服器在程式碼變更後自動重啟
     app.run(host='0.0.0.0', port=5000, debug=os.getenv('FLASK_DEBUG', 'False').lower() in ['true', '1'])

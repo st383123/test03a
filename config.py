@@ -29,7 +29,7 @@ class Config:
 
     MSSQL_URI = (
         f"mssql+pymssql://{MSSQL_USER}:{MSSQL_PASSWORD}@"
-        f"{MSSQL_HOST}:{MSSQL_PORT}/{MSSQL_DB}"
+        f"{MSSQL_HOST}:{MSSQL_PORT}/{MSSQL_DB}?tds_version=7.0"
     )
 
     SQLALCHEMY_BINDS = {
